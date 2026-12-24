@@ -71,13 +71,33 @@ Data structures and algorithms · Object-oriented programming · DBMS · Artific
   <img src="https://komarev.com/ghpvc/?username=shouryakumar246001&style=flat-square&color=7C3AED&label=PROFILE+VIEWS" alt="Profile views" />
 </div>
 
+## Coding stats & activity
+
+<div align="center">
+  <a href="https://leetcode.com/u/shourya_kumar01">
+    <img src="https://leetcard.jacoblin.cool/shourya_kumar01?theme=light,dark&extension=heatmap&colors=0d1117%2C161b22%2Cc9d1d9%2C8b949e%2Ca78bfa%2C5cb85c%2C38bdf8%2Ca78bfa&font=Fira_Code&radius=12" alt="LeetCode problem-solving statistics and submission activity" width="500" />
+  </a>
+  <br /><br />
+  <a href="https://codeforces.com/profile/sugaa.shourya">
+    <img src="https://codeforces-stat-card.vercel.app/api/sugaa.shourya?theme=dark&ext=heatmap&bg=0D1117&title=A78BFA&text=C9D1D9&accent=38BDF8&gridFill=A78BFA" alt="Codeforces profile statistics and submission activity" width="500" />
+  </a>
+  <br /><br />
+  <a href="https://www.codechef.com/users/wide_pine_15">
+    <img src="https://codechef-stat-card.vercel.app/api/wide_pine_15?theme=dark&ext=heatmap&bg=0D1117&title=A78BFA&text=C9D1D9&accent=38BDF8&gridFill=A78BFA" alt="CodeChef profile statistics and submission activity" width="500" />
+  </a>
+</div>
+
+The cards display refreshed platform stats and submission calendars. If a stats service is temporarily unavailable, use the profile links below.
+
 ## Find me
 
 <a href="https://github.com/shouryakumar246001">GitHub</a> ·
 <a href="https://www.linkedin.com/in/shourya-kumar-9143372b9">LinkedIn</a> ·
-<a href="mailto:shourya24600101@gmail.com">Email</a> ·
-LeetCode: **[add profile link — not listed in resume]** ·
-Codeforces: **[add profile link — not listed in resume]**
+<a href="https://codolio.com/profile/sugaa.shourya">Codolio</a> ·
+<a href="https://leetcode.com/u/shourya_kumar01">LeetCode</a> ·
+<a href="https://codeforces.com/profile/sugaa.shourya">Codeforces</a> ·
+<a href="https://www.codechef.com/users/wide_pine_15">CodeChef</a> ·
+<a href="mailto:shourya24600101@gmail.com">Email</a>
 
 ---
 

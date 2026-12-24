@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1117"/>
+      <stop offset="1" stop-color="#101827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="342" y1="135" x2="850" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(460 173 -202 538 850 93)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C3AED" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" stroke="#94A3B8" stroke-opacity=".08"/>
+    </pattern>
+    <filter id="blur" x="710" y="-70" width="560" height="430" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="340" rx="20" fill="url(#background)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#glow)"/>
+  <ellipse cx="995" cy="146" fill="#38BDF8" fill-opacity=".09" filter="url(#blur)" rx="192" ry="115"/>
+  <rect x="1" y="1" width="1198" height="338" rx="19" stroke="url(#accent)" stroke-opacity=".35"/>
+  <path d="M64 74h34" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="59" cy="74" r="3" fill="#A78BFA"/>
+  <text x="64" y="111" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3">B.TECH CSE  /  DEVELOPER  /  INDIA</text>
+  <text x="60" y="195" fill="#F3F4F6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-2">Shourya Kumar</text>
+  <text x="64" y="233" fill="#C9D1D9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18">Building thoughtful software, one problem at a time.</text>
+  <text x="64" y="290" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">C++</text>
+  <circle cx="105" cy="286" r="2" fill="#38BDF8"/>
+  <text x="118" y="290" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">AI / ML</text>
+  <circle cx="183" cy="286" r="2" fill="#A78BFA"/>
+  <text x="196" y="290" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">FULL STACK</text>
+  <g opacity=".78">
+    <circle cx="989" cy="169" r="96" stroke="#A78BFA" stroke-opacity=".34"/>
+    <circle cx="989" cy="169" r="70" stroke="#38BDF8" stroke-opacity=".42"/>
+    <circle cx="989" cy="169" r="44" stroke="#A78BFA" stroke-opacity=".5"/>
+    <circle cx="989" cy="169" r="7" fill="#38BDF8"/>
+    <circle cx="1038" cy="87" r="3" fill="#A78BFA"/>
+    <circle cx="909" cy="228" r="3" fill="#38BDF8"/>
+    <path d="M989 65v19m0 170v19m104-104h-19M904 169h-19m178-73-13 13M928 229l-13 13m148 0-13-13M928 109l-13-13" stroke="#94A3B8" stroke-opacity=".52"/>
+  </g>
+  <text x="1071" y="294" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">01 — BUILD</text>
+</svg>

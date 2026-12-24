@@ -16,9 +16,18 @@
 
 <br />
 
-## About
+## Hey, I'm Shourya Kumar 👋
 
-I'm **Shourya Kumar**, a Computer Science undergraduate at **KIIT** in Bhubaneswar, India, graduating in **May 2028**. I build full-stack applications and REST APIs with TypeScript, React, Next.js, and Prisma, and enjoy solving data structures and algorithms problems in C++. I'm currently seeking a software engineering internship, contributing to open source, and preparing for **GSoC 2027**.
+**🎓 B.Tech CSE @ KIIT · 💻 Full-Stack Developer · 🤖 AI/ML Enthusiast**
+
+I'm a Computer Science undergraduate at **KIIT** in Bhubaneswar, India, graduating in **May 2028**. I build full-stack applications and REST APIs with TypeScript, React, Next.js, and Prisma, and enjoy solving data structures and algorithms problems in C++. I'm currently seeking software engineering internship opportunities.
+
+### What I'm into
+
+- **AI, machine learning, and computer vision** — exploring how these fields can solve practical problems.
+- **DSA and competitive programming** — sharpening my problem-solving skills in C++.
+- **Full-stack engineering** — building web applications and REST APIs.
+- **Open source** — learning through contributions and preparing for **GSoC 2027**.
 
 ## Selected work
 
@@ -42,9 +51,6 @@ Next.js API Routes · REST API design · Prisma ORM · Relational data modeling
 
 **Tools**<br />
 <img src="https://skillicons.dev/icons?i=git,github,vscode,vercel,netlify&theme=dark" alt="Git, GitHub, VS Code, Vercel, and Netlify" />
-
-**Core CS & interests**<br />
-Data structures and algorithms · Object-oriented programming · DBMS · Artificial intelligence · Machine learning · Computer vision
 
 ## Beyond the build
 

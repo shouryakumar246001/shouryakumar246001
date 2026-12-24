@@ -1,33 +1,69 @@
-<div align="center">
+<code>shourya@GitHub:~$ cat README.md</code>
 
-<img src="assets/hero.svg" alt="Shourya Kumar — building thoughtful software" width="100%" />
+<p align="center">
+  <img src="assets/hero.svg" alt="Shourya Kumar — building thoughtful software" width="100%" />
+  <br />
+  <a href="#about">About</a> &bull;
+  <a href="#what-im-into">What I'm into</a> &bull;
+  <a href="#projects">Projects</a> &bull;
+  <a href="#github-at-a-glance">GitHub stats</a> &bull;
+  <a href="#contact">Contact</a>
+</p>
 
-<br />
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=shouryakumar246001&label=Profile%20Views&color=7C3AED&style=for-the-badge" alt="Profile views" />
+  <img src="https://img.shields.io/github/followers/shouryakumar246001?label=Followers&color=38BDF8&style=for-the-badge&logo=github" alt="GitHub followers" />
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2Fshouryakumar246001&query=%24.public_repos&label=Repositories&color=7C3AED&style=for-the-badge" alt="Public repositories" />
+</p>
 
+<p align="center">
 <a href="https://github.com/shouryakumar246001"><img src="https://img.shields.io/badge/GitHub-shouryakumar246001-0D1117?style=flat-square&logo=github&logoColor=A78BFA" alt="GitHub" /></a>
 <a href="https://www.linkedin.com/in/shourya-kumar-9143372b9"><img src="https://img.shields.io/badge/LinkedIn-Connect-0D1117?style=flat-square&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" /></a>
 <a href="mailto:shourya24600101@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20hello-0D1117?style=flat-square&logo=gmail&logoColor=A78BFA" alt="Email" /></a>
+</p>
 
-<br />
-
+<p align="center">
 <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=18&duration=2800&pause=900&color=A78BFA&center=true&vCenter=true&width=720&height=34&lines=Software+Engineer+in+Progress;C%2B%2B+Problem+Solver;AI+%26+Machine+Learning+Enthusiast;Full+Stack+Developer;Open+Source+Contributor" alt="Software Engineer in Progress | C++ Problem Solver | AI and Machine Learning Enthusiast | Full Stack Developer | Open Source Contributor" />
+</p>
 
-</div>
+<a name="about"></a>
 
-<br />
+<table>
+  <tr>
+    <td width="34%" align="center" valign="middle">
+      <img src="assets/about-illustration.svg" width="270" alt="A custom terminal-themed illustration representing Shourya's software engineering interests" />
+    </td>
+    <td width="66%" valign="middle">
+      <h2>Hey, I'm Shourya Kumar 👋</h2>
+      <p><strong>🎓 B.Tech CSE @ KIIT &nbsp;•&nbsp; 💻 Full-Stack Developer &nbsp;•&nbsp; 🤖 AI/ML Enthusiast</strong></p>
+      <p>I'm a Computer Science undergraduate at <strong>KIIT</strong> in Bhubaneswar, India, graduating in <strong>May 2028</strong>. I build full-stack applications and REST APIs with TypeScript, React, Next.js, and Prisma, and enjoy solving data structures and algorithms problems in C++.</p>
+      <p>I'm currently seeking software engineering internship opportunities.</p>
+    </td>
+  </tr>
+</table>
 
-## Hey, I'm Shourya Kumar 👋
+<a name="what-im-into"></a>
 
-**🎓 B.Tech CSE @ KIIT · 💻 Full-Stack Developer · 🤖 AI/ML Enthusiast**
+<table>
+  <tr>
+    <td width="66%" valign="middle">
+      <h2>What am I into? 💎</h2>
+      <p>I'm curious about how useful software is built, from algorithms and application architecture to emerging AI tools.</p>
+      <ul>
+        <li><strong>AI, machine learning, and computer vision</strong> — exploring practical applications.</li>
+        <li><strong>DSA and competitive programming</strong> — sharpening my problem-solving skills in C++.</li>
+        <li><strong>Full-stack engineering</strong> — building web applications and REST APIs.</li>
+        <li><strong>Open source</strong> — learning through contributions and preparing for <strong>GSoC 2027</strong>.</li>
+      </ul>
+      <p><em>Learn. Build. Contribute. Repeat.</em></p>
+    </td>
+    <td width="34%" align="center" valign="middle">
+      <img src="assets/interests-illustration.svg" width="270" alt="A custom neural-network and orbital illustration for AI, algorithms, and software" />
+    </td>
+  </tr>
+</table>
 
-I'm a Computer Science undergraduate at **KIIT** in Bhubaneswar, India, graduating in **May 2028**. I build full-stack applications and REST APIs with TypeScript, React, Next.js, and Prisma, and enjoy solving data structures and algorithms problems in C++. I'm currently seeking software engineering internship opportunities.
-
-### What I'm into
-
-- **AI, machine learning, and computer vision** — exploring how these fields can solve practical problems.
-- **DSA and competitive programming** — sharpening my problem-solving skills in C++.
-- **Full-stack engineering** — building web applications and REST APIs.
-- **Open source** — learning through contributions and preparing for **GSoC 2027**.
+<a name="projects"></a>
 
 ## Selected work
 
@@ -58,6 +94,8 @@ Next.js API Routes · REST API design · Prisma ORM · Relational data modeling
 - **Competitive programming:** Achieved **global rank 1,326** among 25,000+ participants in CodeChef Starters 227, with contest experience across LeetCode, Codeforces, and CodeChef.
 - **Currently:** Improving DSA and competitive programming skills; preparing for GSoC 2027.
 
+<a name="github-at-a-glance"></a>
+
 ## GitHub, at a glance
 
 <div align="center">
@@ -73,10 +111,6 @@ Next.js API Routes · REST API design · Prisma ORM · Relational data modeling
   <img src="https://ghchart.rshah.org/A78BFA/shouryakumar246001" alt="GitHub contribution activity over the past year" width="92%" />
 </div>
 
-<div align="center">
-  <img src="https://komarev.com/ghpvc/?username=shouryakumar246001&style=flat-square&color=7C3AED&label=PROFILE+VIEWS" alt="Profile views" />
-</div>
-
 ## Coding stats & activity
 
 <div align="center">
@@ -86,6 +120,8 @@ Next.js API Routes · REST API design · Prisma ORM · Relational data modeling
 </div>
 
 The shared calendar and platform breakdown refresh daily from my public Codolio profile data. Open the dashboard for the original interactive view.
+
+<a name="contact"></a>
 
 ## Find me
 

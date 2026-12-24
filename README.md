@@ -1,11 +1,11 @@
 <code>shourya@GitHub:~$ cat README.md</code>
 
 <p align="center">
-  <img src="assets/hero.svg" alt="Shourya Kumar — building thoughtful software" width="100%" />
+  <img src="assets/banner.png" alt="Shourya Kumar — developer" width="100%" />
   <br />
   <a href="#about">About</a> &bull;
   <a href="#what-im-into">What I'm into</a> &bull;
-  <a href="#projects">Projects</a> &bull;
+  <a href="#what-i-do">What I do</a> &bull;
   <a href="#github-at-a-glance">GitHub stats</a> &bull;
   <a href="#contact">Contact</a>
 </p>
@@ -31,7 +31,7 @@
 <table>
   <tr>
     <td width="34%" align="center" valign="middle">
-      <img src="assets/about-illustration.svg" width="270" alt="A custom terminal-themed illustration representing Shourya's software engineering interests" />
+      <img src="assets/nft.png" width="270" alt="Illustrated skull in a suit" />
     </td>
     <td width="66%" valign="middle">
       <h2>Hey, I'm Shourya Kumar 👋</h2>
@@ -58,14 +58,16 @@
       <p><em>Learn. Build. Contribute. Repeat.</em></p>
     </td>
     <td width="34%" align="center" valign="middle">
-      <img src="assets/interests-illustration.svg" width="270" alt="A custom neural-network and orbital illustration for AI, algorithms, and software" />
+      <img src="assets/hidden.gif" width="270" alt="Animated detective duck" />
     </td>
   </tr>
 </table>
 
-<a name="projects"></a>
+<a name="what-i-do"></a>
 
-## Selected work
+## What I do
+
+### Selected work
 
 | Project | What it is | Stack | Links |
 | --- | --- | --- | --- |

@@ -1,0 +1,40 @@
+name: Refresh coding activity dashboard
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coding-activity-dashboard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate combined dashboard
+        run: node scripts/update-coding-activity.mjs
+
+      - name: Commit refreshed dashboard
+        run: |
+          if git diff --quiet -- assets/coding-activity.svg; then
+            echo "Dashboard data is unchanged."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/coding-activity.svg
+            git commit -m "Update coding activity dashboard"
+            git push
+          fi

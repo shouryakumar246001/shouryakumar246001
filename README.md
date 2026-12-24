@@ -49,7 +49,7 @@ Data structures and algorithms · Object-oriented programming · DBMS · Artific
 ## Beyond the build
 
 - **Open source:** Contributor since October 2024, working on Python data-preprocessing fixes and frontend improvements.
-- **Competitive programming:** Solved **1,000+ problems** across LeetCode, Codeforces, and CodeChef; achieved **global rank 1,326** among 25,000+ participants in CodeChef Starters 227.
+- **Competitive programming:** Achieved **global rank 1,326** among 25,000+ participants in CodeChef Starters 227, with contest experience across LeetCode, Codeforces, and CodeChef.
 - **Currently:** Improving DSA and competitive programming skills; preparing for GSoC 2027.
 
 ## GitHub, at a glance
@@ -74,20 +74,12 @@ Data structures and algorithms · Object-oriented programming · DBMS · Artific
 ## Coding stats & activity
 
 <div align="center">
-  <a href="https://leetcode.com/u/shourya_kumar01">
-    <img src="https://leetcard.jacoblin.cool/shourya_kumar01?theme=light,dark&extension=heatmap&colors=0d1117%2C161b22%2Cc9d1d9%2C8b949e%2Ca78bfa%2C5cb85c%2C38bdf8%2Ca78bfa&font=Fira_Code&radius=12" alt="LeetCode problem-solving statistics and submission activity" width="500" />
-  </a>
-  <br /><br />
-  <a href="https://codeforces.com/profile/sugaa.shourya">
-    <img src="https://codeforces-stat-card.vercel.app/api/sugaa.shourya?theme=dark&ext=heatmap&bg=0D1117&title=A78BFA&text=C9D1D9&accent=38BDF8&gridFill=A78BFA" alt="Codeforces profile statistics and submission activity" width="500" />
-  </a>
-  <br /><br />
-  <a href="https://www.codechef.com/users/wide_pine_15">
-    <img src="https://codechef-stat-card.vercel.app/api/wide_pine_15?theme=dark&ext=heatmap&bg=0D1117&title=A78BFA&text=C9D1D9&accent=38BDF8&gridFill=A78BFA" alt="CodeChef profile statistics and submission activity" width="500" />
+  <a href="https://codolio.com/profile/sugaa.shourya">
+    <img src="assets/coding-activity.svg" alt="Combined LeetCode, Codeforces, and CodeChef activity, questions solved, contest ratings, and topic breakdown" width="100%" />
   </a>
 </div>
 
-The cards display refreshed platform stats and submission calendars. If a stats service is temporarily unavailable, use the profile links below.
+The shared calendar and platform breakdown refresh daily from my public Codolio profile data. Open the dashboard for the original interactive view.
 
 ## Find me
 

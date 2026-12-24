@@ -10,14 +10,13 @@ const outputPath = resolve(
 const dayMs = 24 * 60 * 60 * 1000;
 const colors = {
   background: "#0D1117",
-  panel: "#111821",
+  panel: "#10151B",
   panelRaised: "#161B22",
-  border: "#273244",
-  text: "#E6EDF3",
-  muted: "#8B949E",
-  purple: "#A78BFA",
-  blue: "#38BDF8",
-  green: ["#161B22", "#0E4429", "#006D32", "#26A641", "#39D353"],
+  border: "#29313A",
+  text: "#F0F3F6",
+  muted: "#9AA4AE",
+  blue: "#1683FF",
+  green: ["#171C22", "#0B3D26", "#166534", "#1F8F46", "#39D353"],
 };
 
 const expectedHandles = {
@@ -55,7 +54,7 @@ function text(x, y, value, size, fill, weight = 400, extra = "") {
   return `<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" font-weight="${weight}" ${extra}>${escapeXml(value)}</text>`;
 }
 
-function roundedRect(x, y, width, height, fill, stroke = "none", radius = 14) {
+function roundedRect(x, y, width, height, fill, stroke = "none", radius = 4) {
   return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="${fill}" stroke="${stroke}" />`;
 }
 
@@ -214,6 +213,14 @@ function buildDashboard(profiles) {
   }
 
   const today = new Date();
+  const displayDate = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  })
+    .format(today)
+    .toUpperCase();
   const todayUtc = Date.UTC(
     today.getUTCFullYear(),
     today.getUTCMonth(),
@@ -239,50 +246,41 @@ function buildDashboard(profiles) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" role="img" aria-labelledby="title description">`,
     `<title id="title">Shourya Kumar coding activity dashboard</title>`,
     `<desc id="description">${formatNumber(totalQuestions)} questions solved across LeetCode, Codeforces, and CodeChef, with one combined activity calendar and current platform ratings.</desc>`,
-    `<defs>
-      <linearGradient id="topGlow" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#A78BFA" stop-opacity=".2" />
-        <stop offset="1" stop-color="#38BDF8" stop-opacity=".03" />
-      </linearGradient>
-      <linearGradient id="barGradient" x1="0" y1="0" x2="1" y2="0">
-        <stop stop-color="${colors.purple}" />
-        <stop offset="1" stop-color="${colors.blue}" />
-      </linearGradient>
-    </defs>`,
-    `<rect width="1200" height="1000" rx="22" fill="${colors.background}" />`,
-    `<rect width="1200" height="430" rx="22" fill="url(#topGlow)" />`,
-    `<g font-family="Inter, Segoe UI, Arial, sans-serif">`,
-    text(48, 42, "CODING ACTIVITY  /  LEETCODE + CODEFORCES + CODECHEF", 12, colors.blue, 600, 'letter-spacing="1.8"'),
-    text(48, 82, "Solve. Learn. Repeat.", 34, colors.text, 700, 'letter-spacing="-1"'),
-    text(49, 106, "One combined view of my public competitive-programming profiles.", 14, colors.muted),
-    text(1148, 43, `SYNCED ${todayIso}`, 11, colors.muted, 500, 'text-anchor="end" letter-spacing=".8"'),
+    `<rect width="1200" height="1000" fill="${colors.background}" />`,
+    `<g font-family="Segoe UI, Arial, sans-serif">`,
+    text(48, 40, "SHOURYA KUMAR  /  CODING LOG", 11, colors.blue, 600, 'letter-spacing="1.4"'),
+    text(48, 81, "My coding activity", 34, colors.text, 650, 'letter-spacing="-.6"'),
+    text(49, 105, "LeetCode, Codeforces & CodeChef — a year of practice in one place.", 14, colors.muted),
+    text(1152, 40, `UPDATED ${displayDate}`, 10, colors.muted, 500, 'font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="end" letter-spacing=".5"'),
+    `<path d="M48 119H1152" stroke="${colors.border}" />`,
   );
 
   const metrics = [
-    ["QUESTIONS SOLVED", totalQuestions, "across 3 platforms"],
-    ["ACTIVE DAYS", activeDays, "all-time calendar"],
-    ["BEST STREAK", bestStreak, "consecutive days"],
-    ["SUBMISSIONS", totalSubmissions, "all-time activity"],
-    ["CONTESTS", totalContests, "across 3 platforms"],
-    ["AWARDS", totalBadges, "profile badges"],
+    ["Questions solved", totalQuestions],
+    ["Active days", activeDays],
+    ["Best streak", bestStreak],
+    ["Submissions", totalSubmissions],
+    ["Contests", totalContests],
+    ["Badges", totalBadges],
   ];
   const metricX = 48;
-  const metricY = 126;
-  const metricWidth = 172;
-  const metricGap = 12;
+  const metricY = 132;
+  const metricWidth = 184;
 
-  metrics.forEach(([label, value, note], index) => {
-    const x = metricX + index * (metricWidth + metricGap);
-    svg.push(roundedRect(x, metricY, metricWidth, 86, colors.panel, colors.border, 13));
-    svg.push(text(x + 13, metricY + 23, label, 9, colors.muted, 600, 'letter-spacing=".7"'));
-    svg.push(text(x + 13, metricY + 56, formatNumber(value), 25, colors.text, 700));
-    svg.push(text(x + 13, metricY + 74, note, 10, colors.muted));
+  svg.push(`<rect x="${metricX}" y="${metricY}" width="${metricWidth * metrics.length}" height="72" fill="${colors.panel}" />`);
+  metrics.forEach(([label, value], index) => {
+    const x = metricX + index * metricWidth;
+    if (index > 0) {
+      svg.push(`<path d="M${x} ${metricY + 12}v48" stroke="${colors.border}" />`);
+    }
+    svg.push(text(x + 15, metricY + 24, label, 11, colors.muted, 500));
+    svg.push(text(x + 15, metricY + 54, formatNumber(value), 24, colors.text, 650));
   });
 
-  const heatPanel = { x: 48, y: 228, width: 1104, height: 236 };
-  svg.push(roundedRect(heatPanel.x, heatPanel.y, heatPanel.width, heatPanel.height, colors.panel, colors.border, 16));
-  svg.push(text(70, 258, "COMBINED SUBMISSION ACTIVITY", 14, colors.text, 600, 'letter-spacing=".6"'));
-  svg.push(text(70, 279, "LEETCODE + CODEFORCES + CODECHEF  /  LAST 365 DAYS", 10, colors.muted, 500, 'letter-spacing=".7"'));
+  const heatPanel = { x: 48, y: 220, width: 1104, height: 244 };
+  svg.push(roundedRect(heatPanel.x, heatPanel.y, heatPanel.width, heatPanel.height, colors.panel, colors.border, 4));
+  svg.push(text(70, 250, "Daily activity", 15, colors.text, 600));
+  svg.push(text(70, 271, "Combined submissions · last 365 days", 11, colors.muted, 400));
 
   const firstMonth = new Date(firstDay);
   const lastMonth = new Date(todayUtc);
@@ -330,7 +328,7 @@ function buildDashboard(profiles) {
       const x = gridX + column * weekStep;
       const y = gridY + row * weekStep;
       svg.push(
-        `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${colors.green[level]}">
+        `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="1" fill="${colors.green[level]}">
           <title>${date}: ${formatNumber(submissions)} submissions</title>
         </rect>`,
       );
@@ -338,29 +336,29 @@ function buildDashboard(profiles) {
   }
 
   const legendY = 439;
-  svg.push(text(862, legendY, "LESS", 9, colors.muted, 500, 'letter-spacing=".5"'));
+  svg.push(text(862, legendY, "Less", 9, colors.muted, 500));
   colors.green.forEach((fill, index) => {
     svg.push(
       `<rect x="${900 + index * 17}" y="${legendY - 10}" width="12" height="12" rx="3" fill="${fill}" />`,
     );
   });
-  svg.push(text(997, legendY, "MORE", 9, colors.muted, 500, 'letter-spacing=".5"'));
+  svg.push(text(997, legendY, "More", 9, colors.muted, 500));
   svg.push(text(70, legendY, "Daily submissions combined by date", 10, colors.muted));
 
   const platformCards = [
     {
-      label: "LEETCODE",
-      color: colors.purple,
+      label: "LeetCode",
+      color: "#FFA116",
       stats: leetcode,
     },
     {
-      label: "CODEFORCES",
-      color: colors.blue,
+      label: "Codeforces",
+      color: "#2F81F7",
       stats: codeforces,
     },
     {
-      label: "CODECHEF",
-      color: "#39D353",
+      label: "CodeChef",
+      color: "#B6814B",
       stats: codechef,
     },
   ];
@@ -370,27 +368,26 @@ function buildDashboard(profiles) {
 
   platformCards.forEach(({ label, color, stats }, index) => {
     const x = 48 + index * (platformWidth + platformGap);
-    svg.push(roundedRect(x, platformY, platformWidth, 134, colors.panel, colors.border, 14));
-    svg.push(`<circle cx="${x + 25}" cy="${platformY + 27}" r="4" fill="${color}" />`);
-    svg.push(text(x + 38, platformY + 31, label, 11, color, 700, 'letter-spacing="1"'));
-    svg.push(text(x + 20, platformY + 75, formatNumber(stats.currentRating), 35, colors.text, 700));
-    svg.push(text(x + 21, platformY + 96, "CURRENT RATING", 9, colors.muted, 600, 'letter-spacing=".7"'));
-    svg.push(text(x + platformWidth - 19, platformY + 67, `BEST ${formatNumber(stats.maxRating)}`, 11, colors.muted, 600, 'text-anchor="end"'));
+    svg.push(roundedRect(x, platformY, platformWidth, 134, colors.panel, colors.border, 4));
+    svg.push(`<path d="M${x} ${platformY}H${x + platformWidth}" stroke="${color}" stroke-width="2" />`);
+    svg.push(text(x + 20, platformY + 31, label, 13, color, 650));
+    svg.push(text(x + 20, platformY + 78, formatNumber(stats.currentRating), 36, colors.text, 650));
+    svg.push(text(x + platformWidth - 20, platformY + 72, `Peak ${formatNumber(stats.maxRating)}`, 11, colors.muted, 500, 'text-anchor="end"'));
     svg.push(text(
       x + 20,
-      platformY + 119,
-      `${formatNumber(stats.questions)} solved  /  ${formatNumber(stats.contests)} contests`,
-      10,
+      platformY + 111,
+      `${formatNumber(stats.questions)} solved  ·  ${formatNumber(stats.contests)} contests`,
+      11,
       colors.muted,
     ));
   });
 
   const breakdown = { x: 48, y: 636, width: 500, height: 286 };
   const topicsPanel = { x: 568, y: 636, width: 584, height: 286 };
-  svg.push(roundedRect(breakdown.x, breakdown.y, breakdown.width, breakdown.height, colors.panel, colors.border, 14));
-  svg.push(roundedRect(topicsPanel.x, topicsPanel.y, topicsPanel.width, topicsPanel.height, colors.panel, colors.border, 14));
-  svg.push(text(70, 667, "QUESTION DISTRIBUTION", 13, colors.text, 600, 'letter-spacing=".5"'));
-  svg.push(text(70, 692, `DSA  /  ${formatNumber(dsaQuestions)}`, 11, colors.purple, 600));
+  svg.push(roundedRect(breakdown.x, breakdown.y, breakdown.width, breakdown.height, colors.panel, colors.border, 4));
+  svg.push(roundedRect(topicsPanel.x, topicsPanel.y, topicsPanel.width, topicsPanel.height, colors.panel, colors.border, 4));
+  svg.push(text(70, 667, "Question difficulty", 14, colors.text, 600));
+  svg.push(text(70, 692, `LeetCode DSA · ${formatNumber(dsaQuestions)} solved`, 11, colors.blue, 600));
 
   const difficultyRows = [
     ["Easy", assertCount(difficulty.easyQuestionCounts, "easy question total"), "#39D353"],
@@ -402,12 +399,12 @@ function buildDashboard(profiles) {
     const y = 718 + index * 25;
     const barWidth = Math.round((220 * value) / difficultyMax);
     svg.push(text(72, y + 10, label, 10, colors.muted));
-    svg.push(roundedRect(144, y, 220, 10, colors.panelRaised, "none", 5));
-    svg.push(roundedRect(144, y, barWidth, 10, color, "none", 5));
+    svg.push(roundedRect(144, y, 220, 10, colors.panelRaised, "none", 2));
+    svg.push(roundedRect(144, y, barWidth, 10, color, "none", 2));
     svg.push(text(382, y + 10, formatNumber(value), 10, colors.text, 600, 'text-anchor="end"'));
   });
 
-  svg.push(text(70, 810, `COMPETITIVE PROGRAMMING  /  ${formatNumber(competitiveQuestions)}`, 10, colors.blue, 600, 'letter-spacing=".3"'));
+  svg.push(text(70, 810, `Codeforces + CodeChef · ${formatNumber(competitiveQuestions)} solved`, 10, colors.blue, 600));
   const competitiveRows = [
     ["Codeforces", codeforces.questions],
     ["CodeChef", codechef.questions],
@@ -416,26 +413,26 @@ function buildDashboard(profiles) {
     const y = 833 + index * 24;
     const barWidth = Math.round((220 * value) / Math.max(codeforces.questions, codechef.questions, 1));
     svg.push(text(72, y + 10, label, 10, colors.muted));
-    svg.push(roundedRect(144, y, 220, 10, colors.panelRaised, "none", 5));
-    svg.push(roundedRect(144, y, barWidth, 10, colors.blue, "none", 5));
+    svg.push(roundedRect(144, y, 220, 10, colors.panelRaised, "none", 2));
+    svg.push(roundedRect(144, y, barWidth, 10, colors.blue, "none", 2));
     svg.push(text(382, y + 10, formatNumber(value), 10, colors.text, 600, 'text-anchor="end"'));
   });
 
-  svg.push(text(590, 667, "DSA TOPICS", 13, colors.text, 600, 'letter-spacing=".5"'));
+  svg.push(text(590, 667, "Most-practiced topics", 14, colors.text, 600));
   const maxTopicCount = topics[0][1];
   topics.forEach(([name, value], index) => {
     const y = 693 + index * 21;
     const barWidth = Math.round((205 * value) / maxTopicCount);
     svg.push(text(590, y + 10, name, 10, colors.muted));
-    svg.push(roundedRect(822, y, 205, 9, colors.panelRaised, "none", 5));
-    svg.push(roundedRect(822, y, barWidth, 9, "url(#barGradient)", "none", 5));
+    svg.push(roundedRect(822, y, 205, 8, colors.panelRaised, "none", 2));
+    svg.push(roundedRect(822, y, barWidth, 8, colors.blue, "none", 2));
     svg.push(text(1127, y + 10, formatNumber(value), 10, colors.text, 600, 'text-anchor="end"'));
   });
 
   svg.push(
     `<path d="M48 949H1152" stroke="${colors.border}" />`,
-    text(48, 974, "SOURCE  /  CODOLIO PUBLIC PROFILE DATA", 9, colors.muted, 500, 'letter-spacing=".8"'),
-    text(1152, 974, `GENERATED ${todayIso}  /  REFRESHED DAILY`, 9, colors.muted, 500, 'text-anchor="end" letter-spacing=".8"'),
+    text(48, 974, "Source: public Codolio profile data", 10, colors.muted, 400),
+    text(1152, 974, `Updated ${displayDate} · data sync may lag`, 10, colors.muted, 400, 'text-anchor="end"'),
     `</g></svg>`,
   );
 

@@ -3,7 +3,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const profileUrl = "https://api.codolio.com/profile?userKey=sugaa.shourya";
-const githubChartUrl = "https://ghchart.rshah.org/A78BFA/shouryakumar246001";
+const githubChartUrl = "https://ghchart.rshah.org/C026D3/shouryakumar246001";
 const outputPath = resolve(
   dirname(fileURLToPath(import.meta.url)),
   "../assets/coding-activity-red-fish.svg",
@@ -247,15 +247,22 @@ async function buildGithubHeatmap() {
   const animatedInnerSvg = innerSvg.replace(/<rect\b([^>]*)\/>/gi, (rect, attributes) => {
     const date = readSvgAttribute(attributes, "data-date");
     const cell = cellsByDate.get(date);
-    if (!cell || cell.score !== 0) {
+    if (!cell) {
       return rect;
     }
 
+    const inactive = cell.score === 0;
+    const styleAttribute = inactive
+      ? 'style="fill:#FFFFFF;shape-rendering:crispedges;stroke:#8B949E;stroke-width:1px;"'
+      : 'style="fill:#C026D3;shape-rendering:crispedges;"';
+    const visibleAttributes = /\sstyle="/i.test(attributes)
+      ? attributes.replace(/style="[^"]*"/i, styleAttribute)
+      : `${attributes} ${styleAttribute}`;
+    if (!inactive) {
+      return `<rect${visibleAttributes}/>`;
+    }
+
     animatedEmptyCells += 1;
-    const visibleAttributes = attributes.replace(
-      /style="([^"]*)"/i,
-      'style="fill:#FFFFFF;shape-rendering:crispedges;stroke:#8B949E;stroke-width:1px;"',
-    );
     return `<rect${visibleAttributes}>${eatEmptyCell(route, cell, durationSeconds)}</rect>`;
   });
   if (animatedEmptyCells !== emptyCells.length) {

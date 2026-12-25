@@ -121,7 +121,7 @@ Next.js API Routes · REST API design · Prisma ORM · Relational data modeling
   </a>
 </div>
 
-The shared calendar and platform breakdown refresh daily from my public Codolio profile data. A little fish nibbles at quiet days on both heatmaps; it is just for fun and never changes the activity counts. Open the dashboard for the original interactive view.
+The shared calendar and platform breakdown refresh daily from my public Codolio profile data. A little fish swims horizontally and vertically through both heatmaps, eating empty-day boxes as it goes. The boxes return on the next lap, and the real activity counts stay unchanged. Open the dashboard for the original interactive view.
 
 <a name="contact"></a>
 

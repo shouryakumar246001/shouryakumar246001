@@ -82,39 +82,94 @@ function icon(x, y, size, { color, path }) {
   return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path fill="${color}" d="${path}" /></svg>`;
 }
 
-function fishSwim(emptyCells, durationSeconds) {
-  if (emptyCells.length === 0) {
-    throw new Error("The activity heatmap has no empty days for the fish to visit.");
+function coordinateKey({ x, y }) {
+  return `${x},${y}`;
+}
+
+function buildGridRoute(cells) {
+  if (cells.length === 0) {
+    throw new Error("The activity heatmap has no cells for the fish to visit.");
   }
 
-  const targetCount = Math.min(4, emptyCells.length);
-  const targets = Array.from({ length: targetCount }, (_, index) => {
-    const targetIndex =
-      targetCount === 1
-        ? 0
-        : Math.round((index * (emptyCells.length - 1)) / (targetCount - 1));
-    return emptyCells[targetIndex];
-  });
-  const points = targets.map(({ x, y }) => `${x},${y}`);
-  if (points.length === 1) {
-    points.push(`${targets[0].x + 8},${targets[0].y - 4}`);
-  }
-  points.push(points[0]);
+  const columns = [...new Set(cells.map(({ x }) => x))].sort((left, right) => left - right);
+  const rows = [...new Set(cells.map(({ y }) => y))].sort((top, bottom) => top - bottom);
+  const stepSize = (coordinates) => {
+    const differences = coordinates
+      .slice(1)
+      .map((coordinate, index) => coordinate - coordinates[index])
+      .filter((difference) => difference > 0);
+    return differences.length > 0 ? Math.min(...differences) : null;
+  };
+  const columnStep = stepSize(columns);
+  const rowStep = stepSize(rows);
+  const cellsByPosition = new Map(cells.map((cell) => [coordinateKey(cell), cell]));
+  const start = [...cells].sort(
+    (left, right) => left.y - right.y || left.x - right.x,
+  )[0];
+  const route = [start];
+  const visited = new Set([coordinateKey(start)]);
+  const firstVisitIndex = new Map([[coordinateKey(start), 0]]);
+  const directions = [
+    columnStep && { x: columnStep, y: 0 },
+    rowStep && { x: 0, y: rowStep },
+    columnStep && { x: -columnStep, y: 0 },
+    rowStep && { x: 0, y: -rowStep },
+  ].filter(Boolean);
 
+  function visit(cell) {
+    for (const direction of directions) {
+      const neighbor = cellsByPosition.get(
+        coordinateKey({ x: cell.x + direction.x, y: cell.y + direction.y }),
+      );
+      if (!neighbor || visited.has(coordinateKey(neighbor))) {
+        continue;
+      }
+
+      const neighborKey = coordinateKey(neighbor);
+      visited.add(neighborKey);
+      route.push(neighbor);
+      firstVisitIndex.set(neighborKey, route.length - 1);
+      visit(neighbor);
+      route.push(cell);
+    }
+  }
+
+  visit(start);
+  if (visited.size !== cells.length) {
+    throw new Error("The activity heatmap grid is disconnected.");
+  }
+
+  return { points: route, firstVisitIndex };
+}
+
+function fishSwim(route, durationSeconds) {
+  const path = route.points
+    .map(({ x, y }, index) => `${index === 0 ? "M" : "L"}${x},${y}`)
+    .join(" ");
   return `<g aria-hidden="true">
-    <title>A little fish nibbles at days with no activity</title>
-    <animateMotion dur="${durationSeconds}s" repeatCount="indefinite" rotate="auto" path="M${points.join(" L")}" />
-    <path d="M-10 0 -18-7 -16 0 -18 7Z" fill="#0284C7">
-      <animate attributeName="d" dur="1s" repeatCount="indefinite" values="M-10 0 -18-7 -16 0 -18 7Z;M-10 0 -16-5 -14 0 -16 5Z;M-10 0 -18-7 -16 0 -18 7Z" />
+    <title>A little fish swims box by box and eats empty days</title>
+    <animateMotion dur="${durationSeconds}s" repeatCount="indefinite" rotate="auto" path="${path}" />
+    <path d="M-4 0 -8-3 -7 0 -8 3Z" fill="#0284C7">
+      <animate attributeName="d" dur="1s" repeatCount="indefinite" values="M-4 0 -8-3 -7 0 -8 3Z;M-4 0 -7-2 -6 0 -7 2Z;M-4 0 -8-3 -7 0 -8 3Z" />
     </path>
-    <ellipse cx="0" cy="0" rx="12" ry="7" fill="#38BDF8" stroke="#BAE6FD" stroke-width="1" />
-    <path d="M-2 2l-4 5h8z" fill="#0EA5E9" />
-    <path d="M10 1q3 2 0 4" fill="none" stroke="#075985" stroke-width="1" />
-    <circle cx="7" cy="-2" r="1.5" fill="#0D1117" />
-    <circle cx="15" cy="-5" r="1.5" fill="#FDE68A">
-      <animate attributeName="r" dur="1.6s" repeatCount="indefinite" values="0;2;0" />
+    <ellipse cx="0" cy="0" rx="5" ry="3" fill="#38BDF8" stroke="#BAE6FD" stroke-width=".7" />
+    <path d="M-1 1l-2 2h4z" fill="#0EA5E9" />
+    <path d="M4 0q2 1 0 2" fill="none" stroke="#075985" stroke-width=".7" />
+    <circle cx="3" cy="-1" r=".7" fill="#0D1117" />
+    <circle cx="7" cy="-2" r="1" fill="#FDE68A">
+      <animate attributeName="r" dur="1.6s" repeatCount="indefinite" values="0;1.4;0" />
     </circle>
   </g>`;
+}
+
+function eatEmptyCell(route, cell, durationSeconds) {
+  const visitIndex = route.firstVisitIndex.get(coordinateKey(cell));
+  if (visitIndex === undefined) {
+    throw new Error("The fish route is missing an activity heatmap cell.");
+  }
+
+  const startAt = (visitIndex / (route.points.length - 1)) * durationSeconds;
+  return `<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.001;1" begin="${startAt.toFixed(3)}s" dur="${durationSeconds}s" repeatCount="indefinite" />`;
 }
 
 function readSvgAttribute(attributes, name) {
@@ -167,7 +222,14 @@ async function buildGithubHeatmap() {
       ) {
         throw new Error(`GitHub contribution chart returned an invalid cell for ${date}.`);
       }
-      return { date, score, x: x + cellWidth / 2, y: y + cellHeight / 2 };
+      return {
+        date,
+        score,
+        x: x + cellWidth / 2,
+        y: y + cellHeight / 2,
+        cellWidth,
+        cellHeight,
+      };
     })
     .filter(Boolean);
 
@@ -176,11 +238,29 @@ async function buildGithubHeatmap() {
     throw new Error("GitHub contribution chart returned no empty-day cells.");
   }
 
+  const durationSeconds = 75;
+  const route = buildGridRoute(cells);
+  const cellsByDate = new Map(cells.map((cell) => [cell.date, cell]));
+  let animatedEmptyCells = 0;
+  const animatedInnerSvg = innerSvg.replace(/<rect\b([^>]*)\/>/gi, (rect, attributes) => {
+    const date = readSvgAttribute(attributes, "data-date");
+    const cell = cellsByDate.get(date);
+    if (!cell || cell.score !== 0) {
+      return rect;
+    }
+
+    animatedEmptyCells += 1;
+    return `<rect${attributes}>${eatEmptyCell(route, cell, durationSeconds)}</rect>`;
+  });
+  if (animatedEmptyCells !== emptyCells.length) {
+    throw new Error("GitHub contribution chart returned unsupported empty-day cells.");
+  }
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description">
   <title id="title">GitHub contributions with a little fish</title>
-  <desc id="description">GitHub contribution activity over the past year, with an animated fish nibbling at days without contributions.</desc>
-  ${innerSvg}
-  ${fishSwim(emptyCells, 22)}
+  <desc id="description">GitHub contribution activity over the past year. An animated fish swims horizontally and vertically, eating empty-day boxes without changing contribution totals.</desc>
+  ${animatedInnerSvg}
+  ${fishSwim(route, durationSeconds)}
 </svg>`;
 }
 
@@ -366,7 +446,7 @@ function buildDashboard(profiles) {
     .filter(([date]) => date >= firstDayIso && date <= todayIso)
     .map(([, count]) => count);
   const maxDailySubmissions = Math.max(1, ...visibleCounts);
-  const emptyCells = [];
+  const calendarCells = [];
   const svg = [];
 
   svg.push(
@@ -457,18 +537,33 @@ function buildDashboard(profiles) {
         submissions === 0 ? 0 : ratio <= 0.15 ? 1 : ratio <= 0.35 ? 2 : ratio <= 0.65 ? 3 : 4;
       const x = gridX + column * weekStep;
       const y = gridY + row * weekStep;
-      if (submissions === 0) {
-        emptyCells.push({ x: x + cellSize / 2, y: y + cellSize / 2 });
-      }
-      svg.push(
-        `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="1" fill="${colors.green[level]}">
-          <title>${date}: ${formatNumber(submissions)} submissions</title>
-        </rect>`,
-      );
+      calendarCells.push({
+        date,
+        submissions,
+        level,
+        x: x + cellSize / 2,
+        y: y + cellSize / 2,
+        left: x,
+        top: y,
+      });
     }
   }
 
-  svg.push(fishSwim(emptyCells, 28));
+  const durationSeconds = 75;
+  const route = buildGridRoute(calendarCells);
+  for (const cell of calendarCells) {
+    const eatingAnimation =
+      cell.submissions === 0
+        ? `\n          ${eatEmptyCell(route, cell, durationSeconds)}`
+        : "";
+    svg.push(
+      `<rect x="${cell.left}" y="${cell.top}" width="${cellSize}" height="${cellSize}" rx="1" fill="${colors.green[cell.level]}">
+          <title>${cell.date}: ${formatNumber(cell.submissions)} submissions</title>${eatingAnimation}
+        </rect>`,
+    );
+  }
+
+  svg.push(fishSwim(route, durationSeconds));
 
   const legendY = 439;
   svg.push(text(862, legendY, "Less", 9, colors.muted, 500));

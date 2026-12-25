@@ -252,7 +252,11 @@ async function buildGithubHeatmap() {
     }
 
     animatedEmptyCells += 1;
-    return `<rect${attributes}>${eatEmptyCell(route, cell, durationSeconds)}</rect>`;
+    const visibleAttributes = attributes.replace(
+      /style="([^"]*)"/i,
+      'style="fill:#FFFFFF;shape-rendering:crispedges;stroke:#8B949E;stroke-width:1px;"',
+    );
+    return `<rect${visibleAttributes}>${eatEmptyCell(route, cell, durationSeconds)}</rect>`;
   });
   if (animatedEmptyCells !== emptyCells.length) {
     throw new Error("GitHub contribution chart returned unsupported empty-day cells.");

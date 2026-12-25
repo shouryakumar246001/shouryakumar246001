@@ -149,14 +149,16 @@ function fishSwim(route, durationSeconds) {
   return `<g aria-hidden="true">
     <title>A little fish swims box by box and eats empty days</title>
     <animateMotion dur="${durationSeconds}s" repeatCount="indefinite" rotate="auto" path="${path}" />
-    <path d="M-4 0 -8-3 -7 0 -8 3Z" fill="#0284C7">
-      <animate attributeName="d" dur="1s" repeatCount="indefinite" values="M-4 0 -8-3 -7 0 -8 3Z;M-4 0 -7-2 -6 0 -7 2Z;M-4 0 -8-3 -7 0 -8 3Z" />
+    <path d="M-4.5 0 -9-3.5 -8 0 -9 3.5Z" fill="#B91C1C">
+      <animate attributeName="d" dur="1s" repeatCount="indefinite" values="M-4.5 0 -9-3.5 -8 0 -9 3.5Z;M-4.5 0 -7-2 -6.5 0 -7 2Z;M-4.5 0 -9-3.5 -8 0 -9 3.5Z" />
     </path>
-    <ellipse cx="0" cy="0" rx="5" ry="3" fill="#38BDF8" stroke="#BAE6FD" stroke-width=".7" />
-    <path d="M-1 1l-2 2h4z" fill="#0EA5E9" />
-    <path d="M4 0q2 1 0 2" fill="none" stroke="#075985" stroke-width=".7" />
-    <circle cx="3" cy="-1" r=".7" fill="#0D1117" />
-    <circle cx="7" cy="-2" r="1" fill="#FDE68A">
+    <ellipse cx="0" cy="0" rx="5.8" ry="3.3" fill="#EF4444" stroke="#FCA5A5" stroke-width=".75" />
+    <path d="M-1.5-2.7Q0-5.8 2-2.6Z" fill="#F87171" stroke="#B91C1C" stroke-width=".5" />
+    <path d="M-2-1.2l1 2M0-1.7l1 2M2-1.2l1 2" fill="none" stroke="#7F1D1D" stroke-width=".65" stroke-linecap="round" />
+    <path d="M-1 1l-2 2h4z" fill="#F87171" />
+    <path d="M5 0q2 1 0 2" fill="none" stroke="#7F1D1D" stroke-width=".7" />
+    <circle cx="3.5" cy="-1" r=".75" fill="#0D1117" />
+    <circle cx="8" cy="-2" r="1" fill="#FDE68A">
       <animate attributeName="r" dur="1.6s" repeatCount="indefinite" values="0;1.4;0" />
     </circle>
   </g>`;

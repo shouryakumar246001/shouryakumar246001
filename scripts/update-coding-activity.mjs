@@ -6,11 +6,11 @@ const profileUrl = "https://api.codolio.com/profile?userKey=sugaa.shourya";
 const githubChartUrl = "https://ghchart.rshah.org/A78BFA/shouryakumar246001";
 const outputPath = resolve(
   dirname(fileURLToPath(import.meta.url)),
-  "../assets/coding-activity.svg",
+  "../assets/coding-activity-red-fish.svg",
 );
 const githubOutputPath = resolve(
   dirname(fileURLToPath(import.meta.url)),
-  "../assets/github-activity.svg",
+  "../assets/github-activity-red-fish.svg",
 );
 const dayMs = 24 * 60 * 60 * 1000;
 const colors = {
@@ -681,4 +681,4 @@ const githubHeatmap = await buildGithubHeatmap();
 await mkdir(dirname(outputPath), { recursive: true });
 await writeFile(outputPath, `${dashboard}\n`, "utf8");
 await writeFile(githubOutputPath, `${githubHeatmap}\n`, "utf8");
-console.log("Updated both activity heatmaps and their animated fish.");
+console.log("Updated both activity heatmaps and their red fish.");

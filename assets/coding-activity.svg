@@ -47,9 +47,6 @@
 <text x="70" y="338" fill="#9AA4AE" font-size="9" font-weight="400" >Mon</text>
 <text x="70" y="372" fill="#9AA4AE" font-size="9" font-weight="400" >Wed</text>
 <text x="70" y="406" fill="#9AA4AE" font-size="9" font-weight="400" >Fri</text>
-<rect x="129" y="379" width="13" height="13" rx="1" fill="#1F8F46">
-          <title>2025-12-25: 7 submissions</title>
-        </rect>
 <rect x="129" y="396" width="13" height="13" rx="1" fill="#1F8F46">
           <title>2025-12-26: 7 submissions</title>
         </rect>
@@ -1142,6 +1139,23 @@
 <rect x="1013" y="379" width="13" height="13" rx="1" fill="#171C22">
           <title>2026-12-24: 0 submissions</title>
         </rect>
+<rect x="1013" y="396" width="13" height="13" rx="1" fill="#171C22">
+          <title>2026-12-25: 0 submissions</title>
+        </rect>
+<g aria-hidden="true">
+    <title>A little fish nibbles at days with no activity</title>
+    <animateMotion dur="28s" repeatCount="indefinite" rotate="auto" path="M407.5,317.5 L747.5,368.5 L883.5,368.5 L1019.5,402.5 L407.5,317.5" />
+    <path d="M-10 0 -18-7 -16 0 -18 7Z" fill="#0284C7">
+      <animate attributeName="d" dur="1s" repeatCount="indefinite" values="M-10 0 -18-7 -16 0 -18 7Z;M-10 0 -16-5 -14 0 -16 5Z;M-10 0 -18-7 -16 0 -18 7Z" />
+    </path>
+    <ellipse cx="0" cy="0" rx="12" ry="7" fill="#38BDF8" stroke="#BAE6FD" stroke-width="1" />
+    <path d="M-2 2l-4 5h8z" fill="#0EA5E9" />
+    <path d="M10 1q3 2 0 4" fill="none" stroke="#075985" stroke-width="1" />
+    <circle cx="7" cy="-2" r="1.5" fill="#0D1117" />
+    <circle cx="15" cy="-5" r="1.5" fill="#FDE68A">
+      <animate attributeName="r" dur="1.6s" repeatCount="indefinite" values="0;2;0" />
+    </circle>
+  </g>
 <text x="862" y="439" fill="#9AA4AE" font-size="9" font-weight="500" >Less</text>
 <rect x="900" y="429" width="12" height="12" rx="3" fill="#171C22" />
 <rect x="917" y="429" width="12" height="12" rx="3" fill="#0B3D26" />

@@ -3,9 +3,14 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const profileUrl = "https://api.codolio.com/profile?userKey=sugaa.shourya";
+const githubChartUrl = "https://ghchart.rshah.org/A78BFA/shouryakumar246001";
 const outputPath = resolve(
   dirname(fileURLToPath(import.meta.url)),
   "../assets/coding-activity.svg",
+);
+const githubOutputPath = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  "../assets/github-activity.svg",
 );
 const dayMs = 24 * 60 * 60 * 1000;
 const colors = {
@@ -75,6 +80,108 @@ function roundedRect(x, y, width, height, fill, stroke = "none", radius = 4) {
 
 function icon(x, y, size, { color, path }) {
   return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path fill="${color}" d="${path}" /></svg>`;
+}
+
+function fishSwim(emptyCells, durationSeconds) {
+  if (emptyCells.length === 0) {
+    throw new Error("The activity heatmap has no empty days for the fish to visit.");
+  }
+
+  const targetCount = Math.min(4, emptyCells.length);
+  const targets = Array.from({ length: targetCount }, (_, index) => {
+    const targetIndex =
+      targetCount === 1
+        ? 0
+        : Math.round((index * (emptyCells.length - 1)) / (targetCount - 1));
+    return emptyCells[targetIndex];
+  });
+  const points = targets.map(({ x, y }) => `${x},${y}`);
+  if (points.length === 1) {
+    points.push(`${targets[0].x + 8},${targets[0].y - 4}`);
+  }
+  points.push(points[0]);
+
+  return `<g aria-hidden="true">
+    <title>A little fish nibbles at days with no activity</title>
+    <animateMotion dur="${durationSeconds}s" repeatCount="indefinite" rotate="auto" path="M${points.join(" L")}" />
+    <path d="M-10 0 -18-7 -16 0 -18 7Z" fill="#0284C7">
+      <animate attributeName="d" dur="1s" repeatCount="indefinite" values="M-10 0 -18-7 -16 0 -18 7Z;M-10 0 -16-5 -14 0 -16 5Z;M-10 0 -18-7 -16 0 -18 7Z" />
+    </path>
+    <ellipse cx="0" cy="0" rx="12" ry="7" fill="#38BDF8" stroke="#BAE6FD" stroke-width="1" />
+    <path d="M-2 2l-4 5h8z" fill="#0EA5E9" />
+    <path d="M10 1q3 2 0 4" fill="none" stroke="#075985" stroke-width="1" />
+    <circle cx="7" cy="-2" r="1.5" fill="#0D1117" />
+    <circle cx="15" cy="-5" r="1.5" fill="#FDE68A">
+      <animate attributeName="r" dur="1.6s" repeatCount="indefinite" values="0;2;0" />
+    </circle>
+  </g>`;
+}
+
+function readSvgAttribute(attributes, name) {
+  const match = attributes.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`));
+  return match?.[1];
+}
+
+async function buildGithubHeatmap() {
+  const response = await fetch(githubChartUrl, {
+    headers: {
+      Accept: "image/svg+xml",
+      "User-Agent": "Shourya-Kumar-GitHub-Profile-Dashboard",
+    },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!response.ok) {
+    throw new Error(`GitHub contribution chart request failed with HTTP ${response.status}.`);
+  }
+
+  const source = await response.text();
+  const rootMatch = source.match(/<svg\b([^>]*)>/i);
+  const closingTag = source.lastIndexOf("</svg>");
+  if (!rootMatch || closingTag < 0) {
+    throw new Error("GitHub contribution chart returned invalid SVG.");
+  }
+
+  const width = Number(readSvgAttribute(rootMatch[1], "width"));
+  const height = Number(readSvgAttribute(rootMatch[1], "height"));
+  if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
+    throw new Error("GitHub contribution chart returned invalid dimensions.");
+  }
+
+  const innerSvg = source.slice(rootMatch.index + rootMatch[0].length, closingTag);
+  const cells = [...innerSvg.matchAll(/<rect\b([^>]*)\/?>/gi)]
+    .map(([, attributes]) => {
+      const date = readSvgAttribute(attributes, "data-date");
+      if (!date) {
+        return null;
+      }
+
+      const score = Number(readSvgAttribute(attributes, "data-score"));
+      const x = Number(readSvgAttribute(attributes, "x"));
+      const y = Number(readSvgAttribute(attributes, "y"));
+      const cellWidth = Number(readSvgAttribute(attributes, "width"));
+      const cellHeight = Number(readSvgAttribute(attributes, "height"));
+      if (
+        !Number.isSafeInteger(score) ||
+        score < 0 ||
+        ![x, y, cellWidth, cellHeight].every(Number.isFinite)
+      ) {
+        throw new Error(`GitHub contribution chart returned an invalid cell for ${date}.`);
+      }
+      return { date, score, x: x + cellWidth / 2, y: y + cellHeight / 2 };
+    })
+    .filter(Boolean);
+
+  const emptyCells = cells.filter(({ score }) => score === 0);
+  if (cells.length === 0 || emptyCells.length === 0) {
+    throw new Error("GitHub contribution chart returned no empty-day cells.");
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description">
+  <title id="title">GitHub contributions with a little fish</title>
+  <desc id="description">GitHub contribution activity over the past year, with an animated fish nibbling at days without contributions.</desc>
+  ${innerSvg}
+  ${fishSwim(emptyCells, 22)}
+</svg>`;
 }
 
 function normalizeDailyCalendar(calendar, platform) {
@@ -259,6 +366,7 @@ function buildDashboard(profiles) {
     .filter(([date]) => date >= firstDayIso && date <= todayIso)
     .map(([, count]) => count);
   const maxDailySubmissions = Math.max(1, ...visibleCounts);
+  const emptyCells = [];
   const svg = [];
 
   svg.push(
@@ -349,6 +457,9 @@ function buildDashboard(profiles) {
         submissions === 0 ? 0 : ratio <= 0.15 ? 1 : ratio <= 0.35 ? 2 : ratio <= 0.65 ? 3 : 4;
       const x = gridX + column * weekStep;
       const y = gridY + row * weekStep;
+      if (submissions === 0) {
+        emptyCells.push({ x: x + cellSize / 2, y: y + cellSize / 2 });
+      }
       svg.push(
         `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="1" fill="${colors.green[level]}">
           <title>${date}: ${formatNumber(submissions)} submissions</title>
@@ -356,6 +467,8 @@ function buildDashboard(profiles) {
       );
     }
   }
+
+  svg.push(fishSwim(emptyCells, 28));
 
   const legendY = 439;
   svg.push(text(862, legendY, "Less", 9, colors.muted, 500));
@@ -467,6 +580,8 @@ function buildDashboard(profiles) {
 
 const profiles = await loadProfile();
 const dashboard = buildDashboard(profiles);
+const githubHeatmap = await buildGithubHeatmap();
 await mkdir(dirname(outputPath), { recursive: true });
 await writeFile(outputPath, `${dashboard}\n`, "utf8");
-console.log("Updated assets/coding-activity.svg from the three linked public profiles.");
+await writeFile(githubOutputPath, `${githubHeatmap}\n`, "utf8");
+console.log("Updated both activity heatmaps and their animated fish.");

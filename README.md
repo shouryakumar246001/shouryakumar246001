@@ -110,18 +110,18 @@ Next.js API Routes · REST API design · Prisma ORM · Relational data modeling
 </div>
 
 <div align="center">
-  <img src="https://ghchart.rshah.org/A78BFA/shouryakumar246001" alt="GitHub contribution activity over the past year" width="92%" />
+  <img src="assets/github-activity.svg" alt="GitHub contribution activity over the past year, with a fish nibbling at quiet days" width="92%" />
 </div>
 
 ## Coding stats & activity
 
 <div align="center">
   <a href="https://codolio.com/profile/sugaa.shourya">
-    <img src="assets/coding-activity.svg" alt="Combined LeetCode, Codeforces, and CodeChef activity, questions solved, contest ratings, and topic breakdown" width="100%" />
+    <img src="assets/coding-activity.svg" alt="Combined LeetCode, Codeforces, and CodeChef activity with an animated fish nibbling at quiet days" width="100%" />
   </a>
 </div>
 
-The shared calendar and platform breakdown refresh daily from my public Codolio profile data. Open the dashboard for the original interactive view.
+The shared calendar and platform breakdown refresh daily from my public Codolio profile data. A little fish nibbles at quiet days on both heatmaps; it is just for fun and never changes the activity counts. Open the dashboard for the original interactive view.
 
 <a name="contact"></a>
 

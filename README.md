@@ -110,14 +110,14 @@ Next.js API Routes · REST API design · Prisma ORM · Relational data modeling
 </div>
 
 <div align="center">
-  <img src="assets/github-activity.svg" alt="GitHub contribution activity over the past year, with a fish nibbling at quiet days" width="92%" />
+  <img src="assets/github-activity.svg?v=09a72f6" alt="GitHub contribution activity over the past year, with a fish nibbling at quiet days" width="92%" />
 </div>
 
 ## Coding stats & activity
 
 <div align="center">
   <a href="https://codolio.com/profile/sugaa.shourya">
-    <img src="assets/coding-activity.svg" alt="Combined LeetCode, Codeforces, and CodeChef activity with an animated fish nibbling at quiet days" width="100%" />
+    <img src="assets/coding-activity.svg?v=09a72f6" alt="Combined LeetCode, Codeforces, and CodeChef activity with an animated fish nibbling at quiet days" width="100%" />
   </a>
 </div>
 
